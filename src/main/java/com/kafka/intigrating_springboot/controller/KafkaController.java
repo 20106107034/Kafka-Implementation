@@ -1,6 +1,7 @@
 package com.kafka.intigrating_springboot.controller;
 
 
+import com.kafka.intigrating_springboot.dto.Order;
 import com.kafka.intigrating_springboot.producer.ProducerService;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,10 +16,10 @@ public class KafkaController {
     }
 
     @PostMapping("/publish")
-    public String publishMessage(@RequestParam String message) {
+    public String publishMessage(@RequestBody Order order) {
 
-        producerService.sendMessage(message);
+        producerService.sendMessage(order);
 
-        return "Message sent successfully : " + message;
+        return  "message is recived";
     }
 }
